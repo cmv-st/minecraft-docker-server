@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: server_mc
+    ports:
+      - "25565:25565"      # Puerto para PC (Java)
+      - "19132:19132/udp"  # Puerto para Celular/Consola (Bedrock)
+    environment:
+      EULA: "TRUE"
+      TYPE: "PAPER"
+      MEMORY: "4G"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:0.17
+    container_name: playit_tunnel
+    network_mode: host
+    environment:
+      - SECRET_KEY=${PLAYIT_SECRET}
+    restart: unless-stopped
+
